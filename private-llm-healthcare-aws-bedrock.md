@@ -234,7 +234,7 @@ Self-hosted LLMs on EC2 work, but the operational cost is meaningful — GPU ins
 
 > **Update — 2026-11-07.** This paper is a reference architecture, so the checkable material is the system it describes rather than a dataset. Three things can be verified without talking to us.
 
-- **The model inventory is published.** [/ai-transparency](https://isimplifyme.com/ai-transparency) lists the foundation models in production, the platform each runs on, the workloads that call a provider outside AWS, and the retention setting on Bedrock.
+- **The model inventory is published.** [/ai-transparency](https://isimplifyme.com/ai-transparency) lists the foundation models in production, the platform each runs on, the workloads that call a provider outside AWS (client business applications among them, none of which is a healthcare system), and the retention setting on Bedrock.
 - **We built a clinical product on the architecture.** [NexV](https://isimplifyme.com/labs/nexv), a dental practice platform for the Australian market (in alpha, not yet in clinical use), was built so that every model call goes to Bedrock or SageMaker and none to an external AI API. SOAP-note structuring runs on Bedrock and the AI phone agent on Amazon Connect; the imaging models ran on SageMaker Serverless endpoints until 2026-11-07, as the dossier documents.
 - **The isolation claims have a measured companion.** [The Same Model, Three Doors](https://isimplifyme.com/whitepapers/the-same-model-three-doors) measured the same model through Bedrock and the first-party API under a pre-registered plan, with raw records in the public [determinism-harness](https://github.com/iSimplifyMe/determinism-harness).
 
