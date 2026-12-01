@@ -1,6 +1,6 @@
 > **This is a mirror.** The canonical, living edition of this paper is published at
 > **[isimplifyme.com/whitepapers/private-llm-healthcare-aws-bedrock](https://isimplifyme.com/whitepapers/private-llm-healthcare-aws-bedrock)** — it revises there first; this mirror follows.
-> Joseph W. Elstner, Founder & Principal Architect, iSimplifyMe · Published 2026-05-05 · Revised 2026-11-12 · License: [CC BY 4.0](LICENSE)
+> Joseph W. Elstner, Founder & Principal Architect, iSimplifyMe · Published 2026-05-05 · Revised 2026-12-01 · License: [CC BY 4.0](LICENSE)
 
 # Private LLM Architecture for Mid-Market Healthcare on AWS Bedrock
 
@@ -11,6 +11,8 @@
 > **Update — 2026-11-11.** Two short answers in this page's FAQ markup, on the scope of the AWS BAA and on the X-ray latency budget, still carried the wording from before the 2026-11-07 correction. They now match the answers in the paper's own FAQ below. Later the same day two statements were corrected after a further review. Section 5.3 had called seven years the upper bound of state record-retention rules; it is the minimum several states set for adult records, and some rules run longer. The comparison with Epic and Google in the FAQ no longer credits this pattern with multi-cloud optionality, which a deployment on Bedrock does not provide. The contact line no longer offers a review at no cost.
 
 > **Update — 2026-11-12.** A further review, of the network boundary this time. The Abstract said that no data leaves the VPC. That was an overstatement. The paper now draws the boundary the way AWS documents it: the account is the isolation boundary, a VPC endpoint is private connectivity to a managed service, and the foundation models run in AWS-operated infrastructure under the BAA (Section 2.1 and the FAQ). Section 2.3 and the FAQ now carry the limits of SageMaker Serverless Inference, which supports neither VPC configuration nor network isolation and has no GPUs. Sections 2.3 and 4 and the Evidence section put the dental alpha's three imaging endpoints in the past tense: we removed them on 2026-11-07, and no SageMaker endpoint is deployed today. Section 4 also says that the alpha has run as one deployment, without the per-client account and VPC tier.
+
+> **Update — 2026-12-01.** Two sentences corrected. The Conclusion said that we had built the pattern end to end. It now says what exists: the dental alpha in Section 4, which ran as one deployment and did not exercise the per-client account and VPC tier. Section 4.4 called FDI notation an Australian standard; it is the ISO 3950 system, which Australia uses.
 
 A reference architecture for deploying production AI inside HIPAA-regulated workflows, drawn from our work building healthcare AI infrastructure on AWS Bedrock and SageMaker.
 
@@ -118,7 +120,7 @@ Clinical encounter notes follow a SOAP structure (Subjective, Objective, Assessm
 
 ### 4.4 Voice dictation and chart commands
 
-Beyond SOAP notes, the platform supports voice-driven chart commands ("tooth 14 distal occlusal, composite, two surfaces"). The parse-dictation API streams Transcribe Medical output to a Sonnet 5.5 call with a structured-output schema (tooth number, surface, condition, confidence). The model produces a typed payload that the chart preview rejects on confidence below a threshold. FDI tooth notation displays throughout the UI (Australian standard, 11–48 permanent, 51–85 primary); internal storage stays in sequential 0–31 arrays to avoid data migration when notation conventions evolve.
+Beyond SOAP notes, the platform supports voice-driven chart commands ("tooth 14 distal occlusal, composite, two surfaces"). The parse-dictation API streams Transcribe Medical output to a Sonnet 5.5 call with a structured-output schema (tooth number, surface, condition, confidence). The model produces a typed payload that the chart preview rejects on confidence below a threshold. FDI tooth notation displays throughout the UI (the ISO 3950 two-digit system, in general use in Australia; 11–48 permanent, 51–85 primary); internal storage stays in sequential 0–31 arrays to avoid data migration when notation conventions evolve.
 
 ### 4.5 The AI phone agent
 
@@ -238,7 +240,7 @@ Self-hosted LLMs on EC2 work, but the operational cost is meaningful — GPU ins
 
 ## Conclusion
 
-Private LLM architecture for healthcare is an engineering pattern for a real set of regulatory, residency, and audit-trail requirements a public API leaves to the vendor's terms. The pattern has six layers, runs on AWS services that operate under the AWS Business Associate Addendum, and ships in 12 weeks for a focused first deployment. We have built the pattern end to end: an imaging pipeline with consented retraining designed in, OSCC screening integrated into the clinical flow, ADA codes and full FDI notation in the chart, three SageMaker endpoints, two Bedrock model tiers routed by workload, and a clean audit trail end-to-end.
+Private LLM architecture for healthcare is an engineering pattern for a real set of regulatory, residency, and audit-trail requirements a public API leaves to the vendor's terms. The pattern has six layers, runs on AWS services that operate under the AWS Business Associate Addendum, and ships in 12 weeks for a focused first deployment. What we have built on it so far is the dental platform in Section 4, an alpha that ran as one deployment and is not in clinical use: an imaging pipeline with consented retraining designed in, OSCC screening in the charting flow, ADA codes and full FDI notation in the chart, two Bedrock model tiers routed by workload, and three SageMaker endpoints that we removed on 2026-11-07. The per-client account and VPC tier of Section 2 is the design; that alpha did not exercise it.
 
 If your practice or platform is evaluating AI for regulated clinical workflows, the architecture in this paper is the floor. The choices above the floor — model selection, retraining cadence, attestation roadmap, integration pacing — are practice-specific. We design those choices in partnership with the engineering team that will operate the system on day 91.
 
